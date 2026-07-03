@@ -1,0 +1,529 @@
+:root {
+  --bg: #f9fafb;
+  --card: #ffffff;
+  --primary: #007bff;
+  --danger: #dc3545;
+  --muted: #6b7280;
+  --radius: 10px;
+}
+
+* {
+  box-sizing: border-box;
+}
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: Inter, system-ui, Arial, sans-serif;
+  background: var(--bg);
+  color: #111;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 20px auto;
+  padding: 16px;
+}
+
+/* ---------- HEADER ---------- */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--primary);
+  color: white;
+  padding: 1rem 1.5rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+  transition:
+    background-color 0.3s ease,
+    opacity 0.3s ease;
+}
+
+.header .brand {
+  font-size: 1.3rem;
+  font-weight: bold;
+}
+
+.header .controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* ---------- FOOTER ---------- */
+.footer {
+  background: #f1f1f1;
+  color: #444;
+  padding: 1rem;
+  margin-top: 2rem;
+  text-align: center;
+  border-radius: 8px;
+  transition: opacity 0.4s ease;
+}
+
+.footer a {
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.footer a:hover {
+  text-decoration: underline;
+}
+
+/* forms and cards */
+.card {
+  background: var(--card);
+  padding: 14px;
+  border-radius: var(--radius);
+  box-shadow: 0 4px 14px rgba(2, 6, 23, 0.06);
+}
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+}
+label {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+input[type="text"],
+input[type="email"],
+input[type="password"],
+textarea,
+input[type="file"] {
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+  font-size: 0.95rem;
+  width: 100%;
+}
+textarea {
+  resize: vertical;
+  min-height: 84px;
+}
+
+/* buttons */
+.btn {
+  background: var(--primary);
+  color: white;
+  border: none;
+  padding: 10px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+.btn.secondary {
+  background: #6c757d;
+}
+.btn.danger {
+  background: var(--danger);
+}
+.small {
+  padding: 6px 8px;
+  font-size: 0.9rem;
+}
+
+/* layout for main area */
+.main-grid {
+  display: grid;
+  gap: 16px;
+}
+
+/* map & stories */
+#map {
+  height: 360px;
+  border-radius: 10px;
+  margin-top: 10px;
+}
+.stories {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 12px;
+}
+.story-card {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+.story-card img {
+  width: 120px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+/* camera area */
+.camera-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+}
+video,
+canvas {
+  width: 100%;
+  max-width: 360px;
+  border-radius: 8px;
+  background: #000;
+}
+
+/* responsiveness */
+/* Mobile first - default is mobile (375) friendly */
+.container {
+  padding: 12px;
+}
+.header .brand {
+  font-size: 1rem;
+}
+
+/* Tablet and up (>=768) */
+@media (min-width: 768px) {
+  .main-grid {
+    grid-template-columns: 1fr 420px; /* left content + right sidebar */
+    align-items: start;
+  }
+  .form {
+    width: 100%;
+  }
+  .story-card img {
+    width: 140px;
+    height: 90px;
+  }
+  #map {
+    height: 420px;
+  }
+}
+
+/* Desktop wide >=1024 */
+@media (min-width: 1024px) {
+  .container {
+    padding: 20px;
+  }
+  .header .brand {
+    font-size: 1.2rem;
+  }
+  .main-grid {
+    grid-template-columns: 1fr 420px;
+  }
+  #map {
+    height: 480px;
+  }
+}
+
+/* ---------- Transition View ---------- */
+#app {
+  transition: opacity 0.4s ease;
+  opacity: 1;
+}
+
+#app.fade-out {
+  opacity: 0;
+}
+
+#app.fade-in {
+  opacity: 1;
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 768px) {
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .header .controls {
+    margin-top: 0.5rem;
+  }
+  .footer p {
+    font-size: 0.9rem;
+  }
+}
+
+.map-select {
+  width: 100%;
+  height: 300px;
+  border-radius: 12px;
+  margin-bottom: 1rem;
+  overflow: hidden;
+}
+
+.map-select .leaflet-container {
+  border-radius: 12px;
+}
+
+/* Responsif */
+@media (max-width: 768px) {
+  .map-select {
+    height: 250px;
+  }
+}
+
+/* Connection Banner */
+.connection-banner {
+  position: fixed;
+  top: 80px;        
+  left: 50%;        
+  transform: translateX(-50%);
+  z-index: 9998;    
+  border-radius: 8px; 
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  padding: 12px 20px;
+  text-align: center;
+  font-weight: 600;
+  z-index: 9999;
+  animation: slideDown 0.3s ease-out;
+  transition: all 0.3s ease;
+}
+
+.connection-banner.offline {
+  background: #ff9800;
+  color: white;
+}
+
+.connection-banner.online {
+  background: #4caf50;
+  color: white;
+}
+
+/* Update Banner */
+.update-banner {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: var(--primary);
+  color: white;
+  padding: 16px 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  z-index: 9999;
+  animation: slideUp 0.3s ease-out;
+}
+
+.update-banner button {
+  background: white;
+  color: var(--primary);
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.update-banner button:hover {
+  opacity: 0.9;
+}
+
+/* Offline Indicator in Stories */
+.offline-indicator {
+  background: #fff3cd;
+  border: 1px solid #ffc107;
+  color: #856404;
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+/* Loading spinner for offline mode */
+.offline-mode-notice {
+  text-align: center;
+  padding: 2rem;
+  color: var(--muted);
+}
+
+/* Animations */
+@keyframes slideDown {
+  from {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(100px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Install Popup */
+.install-popup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  backdrop-filter: blur(4px);
+}
+
+.install-popup.show {
+  opacity: 1;
+}
+
+.install-popup-content {
+  background: white;
+  border-radius: 16px;
+  padding: 2rem;
+  max-width: 400px;
+  width: 90%;
+  text-align: center;
+  position: relative;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+  animation: popupSlideUp 0.4s ease-out;
+}
+
+@keyframes popupSlideUp {
+  from {
+    transform: translateY(50px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.install-popup-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: transparent;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: var(--muted);
+  line-height: 1;
+  padding: 0;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: background 0.2s;
+}
+
+.install-popup-close:hover {
+  background: #f0f0f0;
+}
+
+.install-popup-icon {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 1rem;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.install-popup-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.install-popup-content h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.5rem;
+  color: #111;
+}
+
+.install-popup-content p {
+  color: var(--muted);
+  margin: 0 0 1.5rem;
+  line-height: 1.5;
+}
+
+.install-popup-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.install-popup-buttons .btn {
+  width: 100%;
+  justify-content: center;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .install-popup-content {
+    padding: 1.5rem;
+  }
+  
+  .install-popup-icon {
+    width: 64px;
+    height: 64px;
+  }
+  
+  .install-popup-content h3 {
+    font-size: 1.25rem;
+  }
+}
+
+/* Install button in header */
+#installAppBtn {
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(76, 175, 80, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(76, 175, 80, 0);
+  }
+}
+
+/* Push Notification Button Styles */
+#pushToggleBtn {
+  transition: all 0.3s ease;
+}
+
+#pushToggleBtn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Responsive controls */
+@media (max-width: 768px) {
+  .header .controls {
+    gap: 0.25rem;
+  }
+  
+  .header .controls .btn.small {
+    padding: 6px 8px;
+    font-size: 0.8rem;
+  }
+  
+  #pushToggleBtn {
+    font-size: 0.75rem;
+    padding: 4px 6px;
+  }
+}

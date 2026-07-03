@@ -1,0 +1,27 @@
+{
+  "name": "dicoding-story-spa",
+  "version": "1.0.0",
+  "description": "Dicoding Story SPA with camera, upload, map and responsive layout",
+  "scripts": {
+    "start-dev": "webpack serve --mode development --open --hot",
+    "build": "webpack --mode production",
+    "serve": "npx serve dist -s -l 3000",
+    "build:serve": "npm run build && npm run serve",
+    "clean": "rm -rf dist",
+    "preview": "npm run build && npm run serve"
+  },
+  "author": "you",
+  "license": "MIT",
+  "devDependencies": {
+    "copy-webpack-plugin": "^11.0.0",
+    "css-loader": "^6.8.1",
+    "html-webpack-plugin": "^5.5.1",
+    "style-loader": "^3.3.4",
+    "webpack": "^5.88.0",
+    "webpack-cli": "^5.1.4",
+    "webpack-dev-server": "^4.15.1"
+  },
+  "dependencies": {
+    "leaflet": "^1.9.4"
+  }
+}
